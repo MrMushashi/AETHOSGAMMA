@@ -1,7 +1,18 @@
 import { doc, getDoc, onSnapshot, Timestamp } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { addDays, differenceInMilliseconds, isBefore } from 'date-fns';
-import { formatInTimeZone } from 'date-fns-tz';
+const formatInTimeZone = (date: Date, timeZone: string, pattern: 'yyyy-MM-dd' | 'yyyy-MM-dd-HH:mm'): string => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    ...(pattern.endsWith('HH:mm') ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' as const } : {})
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  const dateKey = `${values.year}-${values.month}-${values.day}`;
+  return pattern.endsWith('HH:mm') ? `${dateKey}-${values.hour}:${values.minute}` : dateKey;
+};
 
 export interface ClockSettings {
   lastResetAt: Timestamp;
