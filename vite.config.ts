@@ -7,9 +7,6 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
-    define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -36,7 +33,7 @@ export default defineConfig(({ mode }) => {
             'charts': ['recharts'],
             'motion': ['motion'],
             'markdown': ['react-markdown'],
-            'utils': ['date-fns', 'date-fns-tz', 'clsx', 'tailwind-merge', 'lucide-react'],
+            'utils': ['date-fns', 'clsx', 'tailwind-merge', 'lucide-react'],
           },
         },
       },
