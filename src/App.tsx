@@ -5731,32 +5731,32 @@ const QuickStatsGrid = React.memo(function QuickStatsGrid({ stats, journals, tas
 
 
   const explanations: Record<string, string> = {
-    'XP_DATA': 'Experience points accumulated by resolving standard targets, carrying out lifestyle habits, and committing logs.',
-    'TASKS_SYNCED': 'The cumulative sum of all standalone and recurring task list objectives checked off as complete.',
-    'STREAK': 'Refers to consecutive, uninterrupted daily log-in cycles of program engagement or reflective journal entries.',
-    'LOGS': 'Total volume of narrative reflection journals committed and safely archived onto the neural timeline.',
-    'NODE_SYNC': 'Progress level alignment percent showing how close you are to completing qualifications for the next level.',
-    'COG_LOAD': 'Weighted sum of high-demand work completed today. CRITICAL means your decision quality is likely degrading — route to lighter tasks or rest.',
+    'XP': 'Experience points earned from completing tasks and habits.',
+    'Tasks': 'Tasks completed so far.',
+    'Streak': 'Your current active-day streak.',
+    'Journal': 'Journal entries saved.',
+    'Level': 'Progress toward your next level.',
+    'Focus load': 'An estimate of the effort involved in tasks completed today.',
   };
   
   const metrics = [
-    { label: 'XP_DATA', value: stats.experience.toLocaleString(), icon: <Activity className="text-cyan w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'PTS' },
-    { label: 'TASKS_SYNCED', value: stats.totalTasksCompleted, icon: <CheckCircle2 className="text-success w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'UNITS' },
-    { label: 'STREAK', value: stats.currentStreak, icon: <Flame className="text-warning w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'DAYS' },
-    { label: 'LOGS', value: journals.length, icon: <Book className="text-accent w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'ENT' },
-    { label: 'NODE_SYNC', value: `${Math.floor(levelProgress)}%`, icon: <PieChart className="text-blue-400 w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'VAL' },
-    { label: 'COG_LOAD', value: cognitiveLabel, icon: <Brain className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${cognitiveColor}`} />, unit: '', isCogLoad: true, cogColor: cognitiveColor },
+    { label: 'XP', value: stats.experience.toLocaleString(), icon: <Activity className="text-cyan w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'PTS' },
+    { label: 'Tasks', value: stats.totalTasksCompleted, icon: <CheckCircle2 className="text-success w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'UNITS' },
+    { label: 'Streak', value: stats.currentStreak, icon: <Flame className="text-warning w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'DAYS' },
+    { label: 'Journal', value: journals.length, icon: <Book className="text-accent w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'ENT' },
+    { label: 'Level', value: `${Math.floor(levelProgress)}%`, icon: <PieChart className="text-blue-400 w-3 h-3 sm:w-3.5 sm:h-3.5" />, unit: 'VAL' },
+    { label: 'Focus load', value: cognitiveLabel, icon: <Brain className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${cognitiveColor}`} />, unit: '', isCogLoad: true, cogColor: cognitiveColor },
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 sm:gap-6">
+    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3">
       {metrics.map((m, i) => (
         <motion.div 
           key={m.label}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: i * 0.05 }}
-          className="glass p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/2 hover:bg-white/5 transition-all group overflow-hidden relative min-h-[120px] flex flex-col justify-between"
+          className="border-b border-white/10 px-2 py-3 sm:rounded-xl sm:border sm:border-white/5 sm:bg-white/[0.02] sm:p-4 group overflow-hidden relative min-h-[88px] flex flex-col justify-between"
         >
           <div className="flex items-center justify-between gap-1 mb-1.5 shrink-0 relative z-10 w-full">
             <div className="flex items-center gap-1.5 min-w-0">
@@ -6421,19 +6421,24 @@ function LifeSyncOverview({ lifeSync, setActiveTab, categories = LIFE_CATEGORIES
   const balanceScore = Number((activeVals.reduce((a, b) => a + b, 0) / (categories.length || 1)).toFixed(1));
   
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
+    <motion.button
+      type="button"
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       onClick={() => setActiveTab('grow')}
-      className="glass p-8 lg:p-12 rounded-[2rem] lg:rounded-[3rem] border border-white/5 bg-gradient-to-br from-indigo-500/10 via-transparent to-accent/5 relative overflow-hidden group shadow-2xl cursor-pointer hover:border-white/20 transition-all flex flex-col items-center"
+      className="glass w-full rounded-2xl border border-white/5 px-4 py-4 sm:px-6 sm:py-5 text-left transition-colors hover:border-white/15"
     >
-       <WheelOfLifeVisualization />
-       
-       <div className="mt-8 text-center space-y-4">
-          <h2 className="text-5xl font-serif font-black text-text-p italic">{balanceScore}<span className="text-lg opacity-40">/10</span></h2>
-          <p className="text-[10px] font-mono text-text-m uppercase tracking-[0.2em] opacity-60">Overall_Balance_Score</p>
-       </div>
-    </motion.div>
+      <div className="flex items-center gap-4 sm:gap-6">
+        <div className="w-28 h-28 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
+          <WheelOfLifeVisualization />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-text-s">Life balance</p>
+          <p className="mt-1 text-4xl sm:text-5xl font-semibold tracking-tight text-text-p">{balanceScore}<span className="ml-1 text-lg text-text-m">/10</span></p>
+          <p className="mt-2 text-sm text-text-m">View your life areas</p>
+        </div>
+      </div>
+    </motion.button>
   );
 }
 
@@ -6473,12 +6478,12 @@ function DailyChecklistCard({ tasks, journals, stats, settings, setActiveTab, up
   const completedCount = items.filter(i => i.done).length;
 
   return (
-    <div className="glass p-6 rounded-2xl border border-white/5 space-y-4">
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-mono font-black uppercase tracking-widest text-text-p">DAILY_CHECK_IN</span>
-        <span className="text-[10px] font-mono text-cyan">{completedCount}/{items.length}</span>
+    <section className="border-b border-white/10 pb-4">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-text-p">Daily check-in</h2>
+        <span className="text-sm tabular-nums text-text-m">{completedCount}/{items.length}</span>
       </div>
-      <div className="space-y-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
         {items.map(item => (
           <button
             key={item.id}
@@ -6486,16 +6491,14 @@ function DailyChecklistCard({ tasks, journals, stats, settings, setActiveTab, up
               setActiveTab(item.tab);
               if (item.id === 'ai') updateSettings({ lastAICheckinDate: todayStr });
             }}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all ${
-              item.done ? 'bg-success/5 border-success/20' : 'bg-white/5 border-white/10 hover:border-white/20'
-            }`}
+            className="flex min-h-11 items-center gap-3 border-t border-white/[0.07] py-2.5 text-left transition-colors hover:text-text-p"
           >
-            <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${item.done ? 'bg-success' : 'border border-white/20'}`}>
-              {item.done && <CheckCircle2 size={12} className="text-black" />}
-            </div>
-            <item.icon size={14} className={item.done ? 'text-success' : 'text-text-m'} />
-            <span className={`text-xs font-mono font-black uppercase tracking-wide flex-1 text-left ${item.done ? 'text-success/80 line-through' : 'text-white/80'}`}>
-              {item.label}
+            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${item.done ? 'bg-success text-black' : 'border border-white/20 text-transparent'}`}>
+              {item.done && <CheckCircle2 size={12} />}
+            </span>
+            <item.icon size={15} className={item.done ? 'text-success' : 'text-text-m'} />
+            <span className={`flex-1 text-sm ${item.done ? 'text-text-m line-through' : 'text-text-s'}`}>
+              {item.id === 'tasks' ? 'Tasks' : item.id === 'journal' ? 'Journal' : item.id === 'wheel' ? 'Life balance' : 'AI check-in'}
             </span>
           </button>
         ))}
@@ -6503,12 +6506,12 @@ function DailyChecklistCard({ tasks, journals, stats, settings, setActiveTab, up
       {!aiIncluded && (
         <button
           onClick={() => updateSettings({ includeAIInDailyCheckin: true })}
-          className="w-full text-[9px] font-mono text-text-m/50 hover:text-cyan uppercase tracking-widest transition-colors"
+          className="mt-2 text-sm text-text-m transition-colors hover:text-cyan"
         >
-          + Add AI check-in to your daily routine
+          + Add AI check-in
         </button>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -6649,11 +6652,8 @@ function Dashboard({
         setActiveTab={setActiveTab}
         updateSettings={updateSettings}
       />
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-           <h1 className="text-4xl font-serif font-black text-text-p uppercase tracking-[0.1em] italic text-glow-white">COMMAND_CENTER</h1>
-           <p className="text-[10px] font-mono text-text-m uppercase tracking-[0.5em] opacity-40">System_Status: Stable | Version: 2.1.0_OAK</p>
-        </div>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text-p">Command Center</h1>
       </div>
 
       <LifeSyncOverview lifeSync={stats?.lifeSync} setActiveTab={setActiveTab} categories={stats?.lifeSyncCategories || LIFE_CATEGORIES} />
