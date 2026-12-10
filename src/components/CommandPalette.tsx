@@ -29,7 +29,7 @@ function CommandPalette({ isOpen, onClose, onNavigate, activeTab }: { isOpen: bo
     { id: 'grow', label: 'GO_TO_GROW_SYSTEMS', icon: <TrendingUp size={18} />, tab: 'grow' },
     { id: 'coach', label: 'GO_TO_AETHOS COACH', icon: <Sparkles size={18} />, tab: 'aetherCoach' },
     { id: 'settings', label: 'GO_TO_CONFIG_OS', icon: <Settings size={18} />, tab: 'configOs' },
-  ];
+  ] as const;
 
   const filtered = commands.filter(c => c.label.toLowerCase().includes(search.toLowerCase()));
 
