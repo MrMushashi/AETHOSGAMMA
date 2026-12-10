@@ -21,8 +21,7 @@ export default function UserHeader({
   levelProgress,
 }: UserHeaderProps) {
   return (
-      <>
-            <header className="flex flex-col md:flex-row md:items-center justify-between mb-8 lg:mb-12 gap-4 lg:gap-6 glass p-4 lg:p-6 rounded-xl border border-border-subtle premium-transition">
+      <header className="flex flex-col md:flex-row md:items-center justify-between mb-8 lg:mb-12 gap-4 lg:gap-6 glass p-4 lg:p-6 rounded-xl border border-border-subtle premium-transition">
                   <div className="flex items-center gap-3 lg:gap-4">
                     <div className="w-12 h-12 lg:w-16 lg:h-16 shrink-0 rounded-full bg-gradient-to-br from-accent to-cyan flex items-center justify-center font-bold text-lg lg:text-2xl accent-glow text-white shadow-[0_0_20px_rgba(255,69,0,0.2)]">
                       {user.displayName?.[0] || 'A'}
@@ -43,7 +42,7 @@ export default function UserHeader({
                             <Flame size={10} />
                             <span className="text-[8px] uppercase font-black tracking-widest">STREAK_AT_RISK</span>
                           </div>
-                      </>
+                        )}
                       </h1>
                       {stats && (() => {
                         const { progress, totalForLevel } = levelProgress!;
@@ -92,7 +91,6 @@ export default function UserHeader({
                       </div>
                     </div>
                   )}
-                </header>
-              )}
+      </header>
   );
 }
