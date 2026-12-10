@@ -4988,6 +4988,7 @@ export default function App() {
                     onAddHabit={addHabit}
                     onToggleHabit={toggleHabit}
                     onDeleteHabit={deleteHabit}
+                    onUpdateHabit={updateHabit}
                     subTab={dailyWorkSubTab}
                     setSubTab={setDailyWorkSubTab}
                     addToTerminal={addToTerminal}
@@ -12630,6 +12631,7 @@ function DailyWorkView({
   onAddHabit,
   onToggleHabit,
   onDeleteHabit,
+  onUpdateHabit,
   woopPlans,
   yearlyGoals = [],
   dailyGoals = [],
@@ -12687,7 +12689,7 @@ function DailyWorkView({
             habitLogs={habitLogs}
             onToggleHabit={onToggleHabit}
             onAddHabit={onAddHabit}
-            onUpdateHabit={updateHabit}
+            onUpdateHabit={onUpdateHabit}
             onDeleteHabit={onDeleteHabit}
             stats={stats}
           />
