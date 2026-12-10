@@ -76,7 +76,7 @@ export default function UserHeader({
                         {(stats.streakShields || 0) > 0 && (
                           <div className="flex items-center gap-0.5 mt-0.5" title={`${stats.streakShields} streak shield${stats.streakShields === 1 ? '' : 's'} active`}>
                             {Array.from({ length: Math.min(stats.streakShields || 0, 3) }).map((_, i) => (
-                              <span key={i} className="text-[10px]">🛡️</span>
+                              <Shield key={i} size={12} className="text-cyan" />
                             ))}
                           </div>
                         )}
