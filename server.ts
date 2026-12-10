@@ -27,8 +27,11 @@ function rateLimit(req: any, res: any, next: any) {
 
 // Apply rate limit to all AI routes
 app.use('/api/gemini', rateLimit);
-app.use(express.json({limit: '50mb'}));
-const upload = multer({ storage: multer.memoryStorage() });
+app.use(express.json({ limit: '1mb' }));
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 3 * 1024 * 1024, files: 1 },
+});
 const PORT = 3000;
 
 // Lazy initialization removed - getAI removed
@@ -985,4 +988,10 @@ async function startServer() {
   });
 }
 
-startServer();
+// Vercel imports the Express app as a serverless function. Only start a
+// standalone listener for local development.
+if (process.env.VERCEL !== "1") {
+  startServer();
+}
+
+export default app;
