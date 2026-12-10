@@ -8,6 +8,22 @@ export interface NotepadLine {
   createdAt: string;
 }
 
+export interface Habit {
+  id: string;
+  userId: string;
+  name: string;
+  category: 'health' | 'learning' | 'creative' | 'work' | 'personal' | 'routine';
+  frequency: string;
+  createdAt: string;
+  targetStreak: number;
+  currentStreak: number;
+  lastCompletedDate?: string;
+  color: string;
+  isArchived: boolean;
+  temptationBundle?: string;
+  rewardBundle?: string;
+}
+
 export interface HabitLog {
   id: string;
   userId: string;
