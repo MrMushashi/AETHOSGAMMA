@@ -9,6 +9,7 @@ import { ChatManager } from './components/ChatManager';
 import CommandPalette from './components/CommandPalette';
 import ErrorBoundary from './components/ErrorBoundary';
 import NavButton from './components/NavButton';
+import AppNavigation from './components/AppNavigation';
 import type { AppTab, NotepadLine, HabitLog, LifeSnapshot, ActivityEntry, TimeBlock, ScheduleTemplate, AppSettings, WeeklyReview, UserStats, DailyChallengeTemplate, Achievement, XPNotification, SubTask, Task, CognitiveSignature, JournalEntry, TerminalLog, HabitHeatmapProps } from './types/app';
 import { LIFE_CATEGORIES, PRESET_COLORS, REFLECTION_PROMPTS, MOTIVATIONAL_MESSAGES, MOODS, MOOD_TAGS, XP_MAP, MULTIPLIERS, DAILY_XP_CAPS, NEURAL_GRADIENT, UNLOCKS, PREMIUM_BEZIER } from './constants/app';
 import { analyzeJournalEntry, breakdownBossTask, generateDailyBriefing, generateLifeInsight, analyzeLifeBalance, generateCoachResponse, generateCoachResponseStream, suggestPassword } from './services/geminiService';
@@ -4415,74 +4416,7 @@ export default function App() {
         </button>
       </div>
 
-      {/* Mobile Bottom Navigation Bar (5 icon buttons) */}
-      <nav id="mobile-nav" className="fixed bottom-0 left-0 right-0 h-16 bg-black/90 glass border-t border-border-subtle z-50 flex md:hidden items-center justify-around px-2 py-1 select-none [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-white/20">
-        <button 
-          onClick={() => handleTabChange('dashboard')} 
-          className={cn("flex flex-col items-center justify-center py-1 px-2 text-text-m hover:text-white transition-all active:scale-95 flex-1 min-h-[44px]", activeTab === 'dashboard' ? "text-accent" : "text-text-s")}
-        >
-          <HardDrive size={18} className={cn("transition-transform", activeTab === 'dashboard' ? "scale-110 text-accent text-glow-accent" : "text-text-s")} />
-          <span className="text-[10px] font-mono mt-0.5 font-bold tracking-tight">CORE</span>
-        </button>
-        <button 
-          onClick={() => handleTabChange('dailyWork')} 
-          className={cn("flex flex-col items-center justify-center py-1 px-2 text-text-m hover:text-white transition-all active:scale-95 flex-1 min-h-[44px]", activeTab === 'dailyWork' ? "text-accent" : "text-text-s")}
-        >
-          <CheckCircle2 size={18} className={cn("transition-transform", activeTab === 'dailyWork' ? "scale-110 text-accent text-glow-accent" : "text-text-s")} />
-          <span className="text-[10px] font-mono mt-0.5 font-bold tracking-tight">WORK</span>
-        </button>
-        <button 
-          onClick={() => handleTabChange('reflect')} 
-          className={cn("flex flex-col items-center justify-center py-1 px-2 text-text-m hover:text-white transition-all active:scale-95 flex-1 min-h-[44px]", activeTab === 'reflect' ? "text-accent" : "text-text-s")}
-        >
-          <Book size={18} className={cn("transition-transform", activeTab === 'reflect' ? "scale-110 text-accent text-glow-accent" : "text-text-s")} />
-          <span className="text-[10px] font-mono mt-0.5 font-bold tracking-tight">REFLECT</span>
-        </button>
-        <button 
-          onClick={() => handleTabChange('grow')} 
-          className={cn("flex flex-col items-center justify-center py-1 px-2 text-text-m hover:text-white transition-all active:scale-95 flex-1 min-h-[44px]", activeTab === 'grow' ? "text-accent" : "text-text-s")}
-        >
-          <TrendingUp size={18} className={cn("transition-transform", activeTab === 'grow' ? "scale-110 text-accent text-glow-accent" : "text-text-s")} />
-          <span className="text-[10px] font-mono mt-0.5 font-bold tracking-tight">GROW</span>
-        </button>
-        <button 
-          onClick={() => handleTabChange('aetherCoach')} 
-          className={cn("flex flex-col items-center justify-center py-1 px-2 text-text-m hover:text-white transition-all active:scale-95 flex-1 min-h-[44px]", activeTab === 'aetherCoach' ? "text-accent" : "text-text-s")}
-        >
-          <Sparkles size={18} className={cn("transition-transform", activeTab === 'aetherCoach' ? "scale-110 text-cyan text-glow-cyan" : "text-text-s")} />
-          <span className="text-[10px] font-mono mt-0.5 font-bold tracking-tight text-cyan">COACH</span>
-        </button>
-      </nav>
-
-      {/* Sidebar / Nav for Tablet & Desktop */}
-      <nav className="fixed left-0 top-0 bottom-0 glass border-r border-border-subtle z-50 hidden md:flex flex-col items-center justify-start gap-4 py-8 px-2 md:w-16 lg:w-56 transition-all duration-300 select-none">
-        {/* Brand System */}
-        <div className="flex items-center gap-2 mb-4 hidden lg:flex cursor-pointer hover:opacity-80 transition-opacity" onClick={() => handleTabChange('dashboard')}>
-          <Cpu className="text-accent animate-pulse" size={16} />
-          <span className="text-xs font-mono font-black tracking-widest text-text-p uppercase">AETHOS</span>
-        </div>
-        <div className="flex items-center justify-center mb-4 md:flex lg:hidden w-8 h-8 rounded-full bg-accent/10">
-          <Cpu className="text-accent animate-pulse" size={16} />
-        </div>
-
-        <NavButton active={activeTab === 'dashboard'} onClick={() => handleTabChange('dashboard')} icon={<HardDrive size={18} className="lg:w-5 lg:h-5" />} label="CORE_COMMAND" />
-        <NavButton active={activeTab === 'dailyWork'} onClick={() => handleTabChange('dailyWork')} icon={<CheckCircle2 size={18} className="lg:w-5 lg:h-5" />} label="DAILY_WORK" />
-        <NavButton active={activeTab === 'reflect'} onClick={() => handleTabChange('reflect')} icon={<Book size={18} className="lg:w-5 lg:h-5" />} label="REFLECT" />
-        <NavButton active={activeTab === 'grow'} onClick={() => handleTabChange('grow')} icon={<TrendingUp size={18} className="lg:w-5 lg:h-5" />} label="GROW" />
-        <NavButton active={activeTab === 'aetherCoach'} onClick={() => handleTabChange('aetherCoach')} icon={<Sparkles size={18} className="lg:w-5 lg:h-5 text-cyan" />} label="AETHOS COACH" />
-        <NavButton active={activeTab === 'configOs'} onClick={() => handleTabChange('configOs')} icon={<Settings size={18} className="lg:w-5 lg:h-5" />} label="CONFIG_OS" />
-        
-        <button 
-          onClick={() => signOut(auth)}
-          className="p-3 text-text-m hover:text-danger hover:bg-neutral-900/40 transition-all mt-auto group shrink-0 flex items-center gap-3 w-full rounded-xl justify-center lg:justify-start lg:px-5 min-h-[44px]"
-        >
-          <LogOut size={18} className="lg:w-5 lg:h-5 group-hover:scale-110 transition-transform" />
-          <span className="text-[10px] font-mono font-black uppercase text-text-m group-hover:text-danger hidden lg:block tracking-widest">
-            TERMINATE
-          </span>
-          <span className="sr-only">TERMINATE_SESSION</span>
-        </button>
-      </nav>
+      <AppNavigation activeTab={activeTab} onNavigate={handleTabChange} onSignOut={() => signOut(auth)} />
 
       <div className="min-h-screen pb-24 md:pb-0 md:pl-16 lg:pl-56 transition-all duration-300">
         <main className="pb-16 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-all duration-300">
