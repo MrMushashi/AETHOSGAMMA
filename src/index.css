@@ -93,6 +93,14 @@
 }
 
 @layer utilities {
+  /* Keep dense dashboard metadata readable across every feature. */
+  [class~="text-[8px]"],
+  [class~="text-[9px]"],
+  [class~="text-[10px]"] {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
   .animate-scanline {
     animation: scanline 8s linear infinite;
   }
