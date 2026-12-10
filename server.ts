@@ -1,6 +1,5 @@
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import multer from "multer";
 import { randomInt } from "node:crypto";
@@ -970,6 +969,7 @@ app.post("/api/gemini/generate-timetable", async (req, res) => {
 // Serve assets & fallback to SPA route
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
