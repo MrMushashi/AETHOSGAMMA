@@ -140,11 +140,22 @@
 @layer base {
   body {
     @apply bg-background text-text-p font-sans antialiased relative;
-    background-image: radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 0.5) 0%, rgba(5, 5, 5, 1) 100%);
+    line-height: 1.55;
+    background-image: radial-gradient(circle at 50% 0%, rgba(20, 20, 20, 0.28) 0%, rgba(5, 5, 5, 1) 72%);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-bold tracking-tight text-text-p;
+    @apply font-sans font-semibold tracking-tight text-text-p;
+    text-wrap: balance;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
   }
   .bg-scanlines {
     background: linear-gradient(
