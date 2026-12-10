@@ -118,7 +118,7 @@ AI-assisted actions must use explicit, typed application tools. Model output is 
 
 ## Renovation work
 
-The active renovation branch is `renovation/aethos-foundation`.
+Renovation changes are committed directly to `main`; the project workflow does not use feature branches.
 
 Work is being delivered in stages:
 - Foundation and CI reliability
