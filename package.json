@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "concurrently \"npm run server\" \"vite\"",
     "server": "tsx watch server.ts",
-    "build": "npx vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "start": "node dist/server.cjs",
+    "build": "vite build",
     "clean": "rm -rf dist",
     "lint": "eslint . && tsc --noEmit"
   },
