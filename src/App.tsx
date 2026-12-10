@@ -8,6 +8,7 @@ import { doc, getDoc, setDoc, updateDoc, collection, query, where, onSnapshot, o
 import { ChatManager } from './components/ChatManager';
 import CommandPalette from './components/CommandPalette';
 import ErrorBoundary from './components/ErrorBoundary';
+import type { AppTab, NotepadLine, HabitLog, LifeSnapshot, ActivityEntry, TimeBlock, ScheduleTemplate, AppSettings, WeeklyReview, UserStats, DailyChallengeTemplate, Achievement, XPNotification, SubTask, Task, CognitiveSignature, JournalEntry, TerminalLog, HabitHeatmapProps } from './types/app';
 import { analyzeJournalEntry, breakdownBossTask, generateDailyBriefing, generateLifeInsight, analyzeLifeBalance, generateCoachResponse, generateCoachResponseStream, suggestPassword } from './services/geminiService';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -1508,13 +1509,9 @@ const safeDate = (dateStr: string | undefined | null): Date => {
 };
 
 // --- Types ---
-type AppTab = 'dashboard' | 'dailyWork' | 'reflect' | 'grow' | 'aetherCoach' | 'configOs';
 
-interface NotepadLine {
-  id: string;
-  text: string;
-  createdAt: string;
-}
+
+
 
 interface Habit {
   id: string;
@@ -1532,60 +1529,15 @@ interface Habit {
   rewardBundle?: string;
 }
 
-interface HabitLog {
-  id: string;
-  userId: string;
-  habitId: string;
-  date: string;
-  completed: boolean;
-  timestamp: string;
-  xpAwarded?: boolean;
-  uncompletedAt?: string;
-}
 
-interface LifeSnapshot {
-  id: string;
-  userId: string;
-  date: string;
-  values: Record<string, number>;
-  balanceScore: number;
-}
 
-interface ActivityEntry {
-  id: string;
-  type: 'task' | 'journal' | 'achievement' | 'level' | 'timetable';
-  label: string;
-  xp: number;
-  timestamp: string;
-  icon?: string;
-}
 
-interface TimeBlock {
-  id: string;
-  userId: string;
-  title: string;
-  type: 'task' | 'event' | 'break' | 'routine';
-  startTime: string; // ISO
-  endTime: string; // ISO
-  color?: string;
-  notes?: string;
-  taskId?: string; // Link to a task
-  completed?: boolean;
-  adherenceXP?: number;
-}
 
-interface ScheduleTemplate {
-  id: string;
-  label: string;
-  icon: string;
-  blocks: {
-    title: string;
-    type: 'task' | 'event' | 'break' | 'routine';
-    startHour: number;
-    startMinute: number;
-    duration: number; // in minutes
-  }[];
-}
+
+
+
+
+
 
 interface MotivationItem {
   id: string;
@@ -1638,102 +1590,13 @@ const TEMPLATES: ScheduleTemplate[] = [
   }
 ];
 
-interface AppSettings {
-  difficultyMultiplier: number;
-  goalTargets: {
-    weeklyTasks: number;
-    weeklyJournals: number;
-    dailyLogin: number;
-  };
-  ui: {
-    showXpPopups: boolean;
-    showAchievements: boolean;
-    soundVolume: number;
-    microphoneSensitivity: number;
-    animations: 'full' | 'reduced' | 'none';
-  };
-  display: {
-    theme: string;
-    language: string;
-    timeFormat: '12h' | '24h';
-  };
-  notifications: {
-    taskReminders: boolean;
-    achievementNotifs: boolean;
-    streakReminders: boolean;
-  };
-  aiRoutine?: string[];
-  onboardingComplete?: boolean;
-  lifeSyncCategories?: any[];
-  includeAIInDailyCheckin?: boolean;
-  lastAICheckinDate?: string;
-  coreValues?: string[];
-}
 
-interface WeeklyReview {
-  id: string;
-  userId: string;
-  wentWell: string;
-  didntGo: string;
-  avoided: string;
-  valueAlignment: string;
-  nextWeekFocus: string;
-  week: string;
-  createdAt: string;
-}
 
-interface UserStats {
-  userId: string;
-  level: number;
-  experience: number;
-  unlockedFeatures: string[];
-  totalTasksCompleted: number;
-  currentStreak: number;
-  lastActiveDate: string;
-  difficultyLevel: 'easy' | 'normal' | 'hard';
-  unlockedAchievements: string[];
-  unlockedItems: string[];
-  activityLog?: ActivityEntry[];
-  totalWordsWritten?: number;
-  dailyWordsWritten?: { count: number; date: string };
-  peakSyncTime?: string;
-  streakHistory?: string[];
-  journalStreak?: number;
-  lastJournalDate?: string;
-  reflectionPromptsAnswered?: number;
-  adherenceHistory?: Record<string, number>;
-  scheduleMasteryLevel?: number;
-  scheduledTasksCount?: number;
-  punctualStreak?: number;
-  pomodoroSessions?: number;
-  pomodoroToday?: number;
-  streakShields?: number;
-  dailyChallenge?: {
-    id: string;
-    progress: number;
-    goal: number;
-    completed: boolean;
-    lastGenerated: string;
-  };
-  dailyBriefing?: {
-    content: string;
-    lastGenerated: string;
-  };
-  lifeSync?: {
-    current: Record<string, number>;
-    lastSaved?: string;
-    syncMode?: 'manual' | 'ai';
-  };
-  lifeSyncCategories?: any[];
-}
 
-interface DailyChallengeTemplate {
-  id: string;
-  label: string;
-  goal: number;
-  xpReward: number;
-  type: 'tasks' | 'words' | 'timetable' | 'streak' | 'perfect_day';
-}
+
+
+
+
 
 const DAILY_CHALLENGES: DailyChallengeTemplate[] = [
   { id: 'tasks_5', label: 'COMPLETE_5_TASKS', goal: 5, xpReward: 150, type: 'tasks' },
@@ -2286,16 +2149,7 @@ function LifeSyncView({ stats, user, onAddXP, tasks, journals, addToTerminal, op
   );
 }
 
-interface Achievement {
-  id: string;
-  title: string;
-  description: string;
-  xpReward: number;
-  icon: React.ReactNode;
-  category: 'milestone' | 'streak' | 'skill' | 'hidden';
-  rarity: 'common' | 'uncommon' | 'rare' | 'legendary';
-  requiredValue?: number;
-}
+
 
 const ACHIEVEMENTS: Achievement[] = [
   // 1. Milestone Achievements
@@ -2406,67 +2260,16 @@ const MOTIVATIONAL_MESSAGES = [
   "STREAK_MAINTAINED. FIRE_EMOJI_DETACHED.",
 ];
 
-interface XPNotification {
-  id: number | string;
-  amount: number;
-  source: string;
-}
-
-interface SubTask {
-  id: string;
-  title: string;
-  completed: boolean;
-  duration?: number;
-}
-
-interface Task {
-  id: string;
-  userId: string;
-  title: string;
-  priority: 'low' | 'medium' | 'high' | 'critical';
-  status: 'pending' | 'completed' | 'expired';
-  createdAt: string;
-  category: 'health' | 'learning' | 'creative' | 'work' | 'personal' | 'routine';
-  estimate: number; // in minutes
-  difficulty: 'easy' | 'medium' | 'hard'; // backward compatibility or secondary factor
-  customXP?: number;
-  isChallenging?: boolean;
-  isSpeedRun?: boolean;
-  isBoss?: boolean; // IDEA 2
-  subTasks?: SubTask[];
-  scheduledStart?: string; // ISO
-  scheduledEnd?: string; // ISO
-  completedAt?: string; // ISO
-  adherenceStatus?: 'ontime' | 'late' | 'partial' | 'missed';
-  habitId?: string;
-  xpAwarded?: boolean;
-  expiresAt?: string;
-  isExpired?: boolean;
-  warnedAt?: string;
-}
 
 
-interface CognitiveSignature {
-  emotionalState: string;
-  keyTheme: string;
-  alignmentScore: number;
-  insight: string;
-}
 
-interface JournalEntry {
-  id: string;
-  userId: string;
-  content: string; // HTML from TipTap
-  mood: 'sad' | 'worried' | 'neutral' | 'happy' | 'ecstatic';
-  energyLevel?: 'drained' | 'low' | 'neutral' | 'high' | 'peak';
-  tags?: string[];
-  createdAt: string;
-  wordCount: number;
-  promptId?: string;
-  isReflection?: boolean;
-  promptUsed?: string;
-  cognitiveSignature?: CognitiveSignature;
-}
+
+
+
+
+
+
+
 
 interface MotivationItem {
   id: string;
@@ -5320,12 +5123,7 @@ const FloatingXPRenderer = React.memo(function FloatingXPRenderer({ notification
   );
 });
 
-interface TerminalLog {
-  id: string;
-  msg: string;
-  type: 'info' | 'warn' | 'error' | 'success';
-  time: string;
-}
+
 
 const SystemTerminal = React.memo(function SystemTerminal({ logs = [] }: { logs?: TerminalLog[] }) {
   return (
@@ -9654,9 +9452,7 @@ function TipTapEditor({
 }
 
 // --- Memoized Habit Heatmap ---
-interface HabitHeatmapProps {
-  heatmapData: any[];
-}
+
 
 const HabitHeatmap = React.memo(function HabitHeatmap({ heatmapData }: HabitHeatmapProps) {
   const getIntensity = (count: number) => {
