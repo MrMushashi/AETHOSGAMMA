@@ -6406,12 +6406,12 @@ function LifeSyncOverview({ lifeSync, setActiveTab, categories = LIFE_CATEGORIES
   if (!lifeSync) return (
     <div 
       onClick={() => setActiveTab('grow')}
-      className="glass p-8 rounded-[2rem] border border-white/5 bg-gradient-to-br from-indigo-500/10 to-transparent cursor-pointer hover:border-indigo-500/30 transition-all flex flex-col items-center justify-center gap-4 text-center group"
+      className="glass rounded-2xl border border-white/5 p-5 cursor-pointer transition-colors hover:border-white/15 flex items-center gap-4 text-left"
     >
-       <Network size={40} className="text-indigo-400 group-hover:scale-110 transition-transform" />
+       <Network size={24} className="shrink-0 text-indigo-400" />
        <div>
-         <h4 className="text-sm font-mono font-black uppercase tracking-widest text-text-p">INITIALIZE_LIFE_SYNC</h4>
-         <p className="text-[10px] font-mono text-text-m opacity-60">"DATA_GAPS_DETECTED. ALIGN_REALITY_PROTOCOLS."</p>
+         <h4 className="text-sm font-semibold text-text-p">Set up your life balance</h4>
+         <p className="mt-1 text-sm text-text-m">Rate the areas of your life to see your balance.</p>
        </div>
     </div>
   );
@@ -6643,7 +6643,7 @@ function Dashboard({
   const [quickOverrideOpen, setQuickOverrideOpen] = React.useState(true);
 
   return (
-    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
       <DailyChecklistCard
         tasks={tasks}
         journals={journals}
@@ -6660,19 +6660,15 @@ function Dashboard({
 
       <ProfileCard stats={stats} user={user} openShare={openShare} />
       
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Col: Main Stream */}
-        <div className="lg:col-span-8 space-y-8">
+        <div className="lg:col-span-8 space-y-6">
           <section className={`space-y-4 transition-all duration-500 ${!quickOverrideOpen ? 'scale-100' : ''}`}>
              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-text-m flex items-center gap-2">
-                   <Target size={14} className="text-accent" />
-                   CORE_METRICS_SYNC
-                </h3>
+                <h3 className="text-base font-semibold text-text-p">Your progress</h3>
              </div>
              <QuickStatsGrid stats={stats} journals={journals} tasks={tasks} />
              <ChronosClock />
-             <StreakVisualizer journals={journals} tasks={tasks} />
           </section>
 
           <DailyChallengeWidget stats={stats} />
@@ -6680,17 +6676,12 @@ function Dashboard({
           {/* NEURAL FEED */}
           <section className={`space-y-4 overflow-y-auto transition-all duration-500 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-white/20 ${quickOverrideOpen ? 'h-[300px]' : 'h-[520px]'}`}>
             <div className="flex items-center justify-between mb-3 sticky top-0 bg-black/50 backdrop-blur z-10 pb-2">
-              <div>
-                <p className="text-[10px] font-mono font-black text-white/80 uppercase tracking-widest">NEURAL_FEED</p>
-                <p className="text-[8px] font-mono text-white/20 uppercase">
-                  MOTIVATION_SYNC_ACTIVE — {motivationItems.length} ITEMS LOADED
-                </p>
-              </div>
+              <h3 className="text-base font-semibold text-text-p">Inspiration</h3>
               <button
                 onClick={() => setIsMotivationPortalOpen(true)}
                 className="text-[9px] font-mono text-white/30 hover:text-[#C8651B] uppercase tracking-widest transition-colors cursor-pointer"
               >
-                OPEN_VAULT →
+                Manage
               </button>
             </div>
 
@@ -6922,7 +6913,7 @@ function Dashboard({
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-text-m flex items-center gap-2">
                 <Activity size={14} className="text-accent" />
-                NEURAL_HISTORY
+                Recent activity
               </h3>
               {stats?.activityLog && stats.activityLog.length > 0 && (
                 <button
@@ -6940,7 +6931,7 @@ function Dashboard({
         </div>
 
         {/* Right Col: Operations */}
-        <div className="lg:col-span-4 space-y-8">
+        <div className="lg:col-span-4 space-y-6">
           {isStreakAtRisk && (
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }}
@@ -6959,7 +6950,7 @@ function Dashboard({
              <div className="flex items-center justify-between">
                <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-text-m flex items-center gap-2">
                   <Zap size={14} className="text-accent" />
-                  QUICK_OVERRIDE
+                  Up next
                </h3>
                <button
                  onClick={() => setQuickOverrideOpen(o => !o)}
