@@ -1,6 +1,6 @@
 import type { User } from 'firebase/auth';
 import { motion } from 'motion/react';
-import { Flame } from 'lucide-react';
+import { Flame, Shield } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { PREMIUM_BEZIER } from '../constants/app';
 import type { UserStats } from '../types/app';
