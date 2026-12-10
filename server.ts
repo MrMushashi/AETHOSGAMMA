@@ -3,6 +3,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import multer from "multer";
+import { randomInt } from "node:crypto";
 
 dotenv.config();
 
@@ -148,35 +149,31 @@ app.post("/api/gemini/analyze-journal", async (req, res) => {
   }
 });
 
-app.post("/api/gemini/suggest-password", async (req, res) => {
-  try {
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) throw new Error("OPENROUTER_API_KEY missing");
-    const prompt = `Generate a strong, secure password. At least 12 characters, mix of uppercase, lowercase, numbers, and special characters. Return ONLY the password string, nothing else.`;
+app.post("/api/gemini/suggest-password", (_req, res) => {
+  // Passwords must come from a cryptographically secure random source,
+  // never from an LLM response or a predictable fallback.
+  const lowercase = "abcdefghijkmnopqrstuvwxyz";
+  const uppercase = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const digits = "23456789";
+  const symbols = "!@#$%^&*()-_=+";
+  const alphabet = lowercase + uppercase + digits + symbols;
+  const pick = (characters: string) => characters[randomInt(characters.length)];
 
-    const callOpenRouter = async (model: string) => fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      signal: AbortSignal.timeout(30000),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-        "HTTP-Referer": "https://aetheros.app",
-        "X-Title": "AETHOS Password"
-      },
-      body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] })
-    });
+  const characters = [
+    pick(lowercase),
+    pick(uppercase),
+    pick(digits),
+    pick(symbols),
+    ...Array.from({ length: 20 }, () => pick(alphabet))
+  ];
 
-    let response = await callOpenRouter("meta-llama/llama-3.3-70b-instruct:free");
-    if (response.status === 429 || response.status === 404) response = await callOpenRouter("openrouter/free");
-    if (!response.ok) throw new Error("OpenRouter failed");
-
-    const data = await response.json();
-    res.json({ password: data.choices[0]?.message?.content?.trim() || "SecurePass!123" });
-  } catch (err: any) {
-    handleGeminiError(err, res, "Error suggesting password", {
-      password: "DefaultSecure123!#" // Fallback password
-    });
+  // Fisher-Yates shuffle using cryptographically secure random indices.
+  for (let index = characters.length - 1; index > 0; index--) {
+    const swapIndex = randomInt(index + 1);
+    [characters[index], characters[swapIndex]] = [characters[swapIndex], characters[index]];
   }
+
+  return res.json({ password: characters.join("") });
 });
 
 app.post("/api/gemini/breakdown-task", async (req, res) => {
