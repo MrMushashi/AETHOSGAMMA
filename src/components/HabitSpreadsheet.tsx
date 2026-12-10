@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { format, getDaysInMonth } from 'date-fns';
-import { Plus, Trash2, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
+import { Plus, Trash2, ChevronLeft, ChevronRight, Flame, Shield, Target, X } from 'lucide-react';
 
 
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -104,13 +104,13 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[9px] font-mono text-cyan uppercase tracking-[0.4em] font-black">ROUTINE_MATRIX</p>
-          <h2 className="text-xl font-serif font-black text-white italic uppercase">HABIT_TRACKER</h2>
+          <p className="text-xs font-semibold text-cyan uppercase tracking-[0.14em]">ROUTINE_MATRIX</p>
+          <h2 className="text-xl font-semibold tracking-tight text-text-p">HABIT_TRACKER</h2>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 glass border border-white/10 rounded-xl px-3 py-2">
+          <div className="flex items-center gap-2 glass border border-white/10 rounded-lg px-3 py-2">
             <button onClick={prevMonth} className="text-text-m hover:text-white transition-all"><ChevronLeft size={14} /></button>
-            <span className="text-[11px] font-mono font-black text-white uppercase">{MONTHS[viewMonth]} {viewYear}</span>
+            <span className="text-sm font-semibold text-text-p">{MONTHS[viewMonth]} {viewYear}</span>
             <button onClick={nextMonth} className="text-text-m hover:text-white transition-all"><ChevronRight size={14} /></button>
           </div>
           <button onClick={() => setShowAddForm(!showAddForm)}
@@ -138,9 +138,9 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
           <table className="w-full min-w-max">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="text-left px-4 py-3 text-[9px] font-mono font-black text-text-s uppercase tracking-widest sticky left-0 bg-[#0a0a0a] min-w-[160px]">HABIT</th>
-                <th className="px-2 py-3 text-[9px] font-mono font-black text-orange-400 uppercase w-12">STK</th>
-                <th className="px-2 py-3 text-[9px] font-mono font-black text-cyan/50 uppercase w-10">🛡</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-text-s uppercase tracking-wide sticky left-0 bg-[#0a0a0a] min-w-[160px]">HABIT</th>
+                <th className="px-2 py-3 text-xs font-semibold text-orange-400 uppercase w-12">STK</th>
+                <th className="px-2 py-3 text-xs font-semibold text-cyan/70 uppercase w-10"><Shield size={14} className="mx-auto" /></th>
                 {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(day => (
                   <th key={day} className={`px-1 py-3 text-[9px] font-mono font-black uppercase w-8 text-center ${isToday(day) ? 'text-cyan' : 'text-text-s opacity-40'}`}>
                     {day}
@@ -161,20 +161,20 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
                     <td className="px-4 py-3 sticky left-0 bg-[#0a0a0a] group-hover:bg-[#111]">
                       <button onClick={() => setSelectedHabit(selectedHabit?.id === habit.id ? null : habit)}
                         className="text-left">
-                        <p className="text-[11px] font-mono font-black text-white uppercase truncate max-w-[140px]">{habit.name}</p>
+                        <p className="text-sm font-semibold text-text-p truncate max-w-[140px]">{habit.name}</p>
                         {habit.rewardBundle && (
-                          <p className="text-[9px] font-mono text-cyan/50 truncate max-w-[140px]">🎯 {habit.rewardBundle}</p>
+                          <p className="text-xs text-cyan/70 truncate max-w-[160px] flex items-center gap-1"><Target size={12} className="shrink-0" /> {habit.rewardBundle}</p>
                         )}
                       </button>
                     </td>
                     <td className="px-2 py-3 text-center">
                       <div className="flex items-center justify-center gap-0.5">
                         <Flame size={10} className={streak > 0 ? 'text-orange-500' : 'text-text-s opacity-20'} />
-                        <span className="text-[10px] font-mono font-black text-warning">{streak}</span>
+                        <span className="text-xs font-semibold text-warning">{streak}</span>
                       </div>
                     </td>
                     <td className="px-2 py-3 text-center">
-                      <span className="text-[10px]">{shields > 0 ? '🛡' : '·'}</span>
+                      {shields > 0 ? <Shield size={14} className="mx-auto text-cyan" aria-label="Streak shield available" /> : <span className="text-text-m">—</span>}
                     </td>
                     {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(day => {
                       const done = isCompleted(habit.id, day);
@@ -227,12 +227,12 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
               ) : (
                 <button onClick={() => handleEdit(selectedHabit)} className="text-cyan hover:text-white text-xs font-black">EDIT</button>
               )}
-              <button onClick={() => { setSelectedHabit(null); setIsEditing(false); }} className="text-text-s hover:text-white text-xs">✕</button>
+              <button onClick={() => { setSelectedHabit(null); setIsEditing(false); }} className="text-text-s hover:text-text-p" aria-label="Close habit details"><X size={16} /></button>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="bg-white/5 rounded-xl p-3">
-              <p className="text-[9px] font-mono text-text-s uppercase opacity-50">Category</p>
+              <p className="text-xs font-medium text-text-s uppercase">Category</p>
               {isEditing ? (
                 <input value={editCategory} onChange={e => setEditCategory(e.target.value)} className="text-[11px] font-mono font-black text-white uppercase bg-white/5 border border-white/10 rounded-md p-1 outline-none w-full text-center" />
               ) : (
@@ -242,7 +242,7 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
             <div className="bg-white/5 rounded-xl p-3">
               <p className="text-[9px] font-mono text-text-s uppercase opacity-50">Target</p>
               {isEditing ? (
-                <input type="number" value={editTarget} onChange={e => setEditTarget(Number(e.target.value))} className="text-[11px] font-mono font-black text-warning bg-white/5 border border-white/10 rounded-md p-1 outline-none w-full text-center" />
+                <input type="number" value={editTarget} onChange={e => setEditTarget(Number(e.target.value))} className="text-sm font-semibold text-warning bg-white/5 border border-white/10 rounded-md p-1 outline-none w-full text-center" />
               ) : (
                 <p className="text-[11px] font-mono font-black text-warning">{selectedHabit.targetStreak}d</p>
               )}
@@ -250,7 +250,7 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
             <div className="bg-white/5 rounded-xl p-3">
               <p className="text-[9px] font-mono text-text-s uppercase opacity-50">Frequency</p>
               {isEditing ? (
-                <input value={editFrequency} onChange={e => setEditFrequency(e.target.value)} className="text-[11px] font-mono font-black text-cyan uppercase bg-white/5 border border-white/10 rounded-md p-1 outline-none w-full text-center" />
+                <input value={editFrequency} onChange={e => setEditFrequency(e.target.value)} className="text-sm font-semibold text-cyan bg-white/5 border border-white/10 rounded-md p-1 outline-none w-full text-center" />
               ) : (
                 <p className="text-[11px] font-mono font-black text-cyan uppercase">{selectedHabit.frequency}</p>
               )}
