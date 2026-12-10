@@ -1,8 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { format, getDaysInMonth } from 'date-fns';
 import { Plus, Trash2, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
-import { updateDoc, doc } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 
 
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -18,6 +16,7 @@ export function HabitSpreadsheet({ habits, habitLogs, onToggleHabit, onAddHabit,
   const [editCategory, setEditCategory] = useState('');
   const [editTarget, setEditTarget] = useState(0);
   const [editFrequency, setEditFrequency] = useState('');
+  const [selectedHabit, setSelectedHabit] = useState<any | null>(null);
 
   const handleEdit = (habit: any) => {
     setEditName(habit.name);
