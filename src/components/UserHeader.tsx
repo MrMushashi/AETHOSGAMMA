@@ -27,18 +27,14 @@ export default function UserHeader({
                       {user.displayName?.[0] || 'A'}
                     </div>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span className="text-[8px] lg:text-[9px] font-mono text-cyan uppercase tracking-widest border border-cyan/20 px-1.5 py-0.5 rounded bg-cyan/5">AUTH_01</span>
-                        <span className="text-[8px] lg:text-[9px] font-mono text-accent uppercase tracking-widest border border-accent/20 px-1.5 py-0.5 rounded bg-accent/5">NODE_{user.uid.slice(0, 4)}</span>
-                        <span className="text-[8px] lg:text-[9px] font-mono text-success uppercase tracking-widest border border-success/20 px-1.5 py-0.5 rounded bg-success/5 border-dashed animate-pulse">
-                          {levelTitle}
-                        </span>
+                      <div className="mb-1 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-text-s">
+                        <span className="text-success">{levelTitle}</span>
                       </div>
                       <h1 className="text-xl lg:text-3xl font-serif font-black uppercase tracking-widest text-text-p flex items-center gap-2 truncate">
                         {user.displayName || 'OPERATOR'} 
                         <span className="text-cyan text-glow-cyan ml-1 text-[10px] lg:text-sm font-mono tracking-tighter shrink-0">LVL_{stats?.level || 1}</span>
                         {stats && new Date(stats.lastActiveDate).toDateString() !== new Date().toDateString() && (
-                          <div className="flex items-center gap-1 text-warning animate-pulse ml-2 px-2 py-0.5 rounded-full border border-warning/20 bg-warning/10">
+                          <div className="ml-2 inline-flex items-center gap-1 text-xs font-medium text-warning">
                             <Flame size={10} />
                             <span className="text-[8px] uppercase font-black tracking-widest">STREAK_AT_RISK</span>
                           </div>
