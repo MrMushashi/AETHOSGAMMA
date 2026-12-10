@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import NavButton from './NavButton';
+import { cn } from '../lib/utils';
 import type { AppTab } from '../types/app';
 
 interface AppNavigationProps {
