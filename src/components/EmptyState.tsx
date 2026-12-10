@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 
 interface EmptyStateProps {
   icon: React.ReactNode;
@@ -10,28 +11,24 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="glass p-12 rounded-[2rem] border border-dashed border-white/10 flex flex-col items-center justify-center text-center gap-6 max-w-lg mx-auto my-8 bg-black/20"
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="mx-auto flex max-w-md flex-col items-center justify-center gap-4 px-6 py-12 text-center"
     >
-      <div className="w-16 h-16 rounded-full border border-dashed border-white/20 flex items-center justify-center text-text-m bg-white/5 shadow-inner">
+      <div className="flex h-12 w-12 items-center justify-center text-text-m [&>svg]:h-7 [&>svg]:w-7">
         {icon}
       </div>
-      <div className="space-y-2">
-        <h3 className="font-mono text-sm font-black uppercase tracking-wider text-white">
-          {title}
-        </h3>
-      </div>
+      <h3 className="text-base font-medium tracking-tight text-text-p">{title}</h3>
       {actionLabel && onAction && (
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+        <button
+          type="button"
           onClick={onAction}
-          className="px-6 py-2.5 bg-accent text-white font-mono font-black text-[10px] uppercase tracking-wider rounded-xl hover:shadow-[0_0_15px_rgba(255,51,102,0.4)] transition-all"
+          className="inline-flex items-center gap-2 border-b border-cyan/40 pb-1 text-sm font-medium text-cyan transition-colors hover:border-cyan hover:text-text-p"
         >
           {actionLabel}
-        </motion.button>
+          <ArrowRight size={15} />
+        </button>
       )}
     </motion.div>
   );
