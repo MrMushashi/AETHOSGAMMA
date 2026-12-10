@@ -8,7 +8,6 @@ import { doc, getDoc, setDoc, updateDoc, collection, query, where, onSnapshot, o
 import { ChatManager } from './components/ChatManager';
 import CommandPalette from './components/CommandPalette';
 import ErrorBoundary from './components/ErrorBoundary';
-import NavButton from './components/NavButton';
 import AppNavigation from './components/AppNavigation';
 import UserHeader from './components/UserHeader';
 import type { AppTab, NotepadLine, HabitLog, LifeSnapshot, ActivityEntry, TimeBlock, ScheduleTemplate, AppSettings, WeeklyReview, UserStats, DailyChallengeTemplate, Achievement, XPNotification, SubTask, Task, CognitiveSignature, JournalEntry, TerminalLog, HabitHeatmapProps } from './types/app';
