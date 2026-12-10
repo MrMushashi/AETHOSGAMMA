@@ -220,9 +220,17 @@ service cloud.firestore {
       allow delete: if isVerified() && isOwner(existing().userId);
     }
 
-    // HabitLogs
+    // HabitLogs: every operation is scoped to the owning user.
     match /habit_logs/{logId} {
-      allow read, write: if isSignedIn();
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isVerified() && isValidHabitLog(incoming()) &&
+                    isOwner(incoming().userId) && isValidId(logId);
+      allow update: if isVerified() && isOwner(existing().userId) &&
+                    isValidHabitLog(incoming()) &&
+                    incoming().userId == existing().userId &&
+                    incoming().habitId == existing().habitId &&
+                    incoming().date == existing().date;
+      allow delete: if isVerified() && isOwner(existing().userId);
     }
 
     // WeeklyReviews
@@ -235,7 +243,7 @@ service cloud.firestore {
 
     // YearlyGoals
     match /yearly_goals/{docId} {
-      allow list: if isSignedIn();
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
       allow get: if isSignedIn() && request.auth.uid == resource.data.userId;
       allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
       allow update, delete: if isSignedIn() && request.auth.uid == resource.data.userId;
@@ -243,7 +251,7 @@ service cloud.firestore {
 
     // DailyGoals
     match /daily_goals/{docId} {
-      allow list: if isSignedIn();
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
       allow get: if isSignedIn() && request.auth.uid == resource.data.userId;
       allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
       allow update, delete: if isSignedIn() && request.auth.uid == resource.data.userId;
