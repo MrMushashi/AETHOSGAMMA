@@ -7,6 +7,7 @@ import { onAuthStateChanged, User, signOut, updateProfile } from 'firebase/auth'
 import { doc, getDoc, setDoc, updateDoc, collection, query, where, onSnapshot, orderBy, serverTimestamp, addDoc, deleteDoc, getDocFromServer, writeBatch, limit, getDocs, deleteField, limitToLast } from 'firebase/firestore';
 import { ChatManager } from './components/ChatManager';
 import CommandPalette from './components/CommandPalette';
+import ErrorBoundary from './components/ErrorBoundary';
 import { analyzeJournalEntry, breakdownBossTask, generateDailyBriefing, generateLifeInsight, analyzeLifeBalance, generateCoachResponse, generateCoachResponseStream, suggestPassword } from './services/geminiService';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -1495,44 +1496,6 @@ const ShareModal = ({
     </motion.div>
   );
 };
-
-// --- Error Boundary and Safeties ---
-class ErrorBoundary extends React.Component<
-  { children: React.ReactNode; fallback?: React.ReactNode; name?: string },
-  { hasError: boolean; error?: Error }
-> {
-  constructor(props: any) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error };
-  }
-  componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error(`[${this.props.name || 'ErrorBoundary'}] crashed:`, error, info);
-  }
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback || (
-        <div className="flex flex-col items-center justify-center h-64 gap-4 bg-background-card border border-white/5 p-6 rounded-2xl">
-          <p className="text-[10px] font-mono text-red-400 uppercase tracking-widest">
-            MODULE_CRASH_DETECTED [{(this.props.name || '').toUpperCase()}]
-          </p>
-          <p className="text-[9px] font-mono text-white/20">
-            {this.state.error?.message}
-          </p>
-          <button
-            onClick={() => this.setState({ hasError: false })}
-            className="text-[9px] font-mono text-accent uppercase hover:underline cursor-pointer"
-          >
-            ATTEMPT_RECOVERY →
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 const safeDate = (dateStr: string | undefined | null): Date => {
   if (!dateStr) return new Date();
