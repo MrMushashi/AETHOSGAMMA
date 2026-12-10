@@ -10,7 +10,9 @@ import CommandPalette from './components/CommandPalette';
 import ErrorBoundary from './components/ErrorBoundary';
 import AppNavigation from './components/AppNavigation';
 import UserHeader from './components/UserHeader';
-import type { AppTab, NotepadLine, HabitLog, LifeSnapshot, ActivityEntry, TimeBlock, ScheduleTemplate, AppSettings, WeeklyReview, UserStats, DailyChallengeTemplate, Achievement, XPNotification, SubTask, Task, CognitiveSignature, JournalEntry, TerminalLog, HabitHeatmapProps } from './types/app';
+import { useTaskData } from './hooks/useTaskData';
+import { useHabitData } from './hooks/useHabitData';
+import type { AppTab, NotepadLine, Habit, HabitLog, LifeSnapshot, ActivityEntry, TimeBlock, ScheduleTemplate, AppSettings, WeeklyReview, UserStats, DailyChallengeTemplate, Achievement, XPNotification, SubTask, Task, CognitiveSignature, JournalEntry, TerminalLog, HabitHeatmapProps } from './types/app';
 import { LIFE_CATEGORIES, PRESET_COLORS, REFLECTION_PROMPTS, MOTIVATIONAL_MESSAGES, MOODS, MOOD_TAGS, XP_MAP, MULTIPLIERS, DAILY_XP_CAPS, NEURAL_GRADIENT, UNLOCKS, PREMIUM_BEZIER } from './constants/app';
 import { analyzeJournalEntry, breakdownBossTask, generateDailyBriefing, generateLifeInsight, analyzeLifeBalance, generateCoachResponse, generateCoachResponseStream, suggestPassword } from './services/geminiService';
 import { motion, AnimatePresence } from 'motion/react';
@@ -1516,21 +1518,6 @@ const safeDate = (dateStr: string | undefined | null): Date => {
 
 
 
-interface Habit {
-  id: string;
-  userId: string;
-  name: string;
-  category: 'health' | 'learning' | 'creative' | 'work' | 'personal' | 'routine';
-  frequency: string;
-  createdAt: string;
-  targetStreak: number;
-  currentStreak: number;
-  lastCompletedDate?: string;
-  color: string;
-  isArchived: boolean;
-  temptationBundle?: string;
-  rewardBundle?: string;
-}
 
 
 
@@ -2377,7 +2364,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [authChoice, setAuthChoice] = useState(false);
   const [stats, setStats] = useState<UserStats | null>(null);
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const tasks = useTaskData(user);
   const [notepadLines, setNotepadLines] = useState<NotepadLine[]>([]);
   const [timeBlocks, setTimeBlocks] = useState<TimeBlock[]>([]);
   const [journals, setJournals] = useState<JournalEntry[]>([]);
@@ -2403,8 +2390,7 @@ export default function App() {
         handleFirestoreError(e, OperationType.DELETE, 'journals');
     }
   };
-  const [habits, setHabits] = useState<Habit[]>([]);
-  const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
+  const { habits, habitLogs } = useHabitData(user);
   const [motivationItems, setMotivationItems] = useState<MotivationItem[]>([]);
   const [pendingMotivation, setPendingMotivation] = useState<MotivationItem | null>(null);
   const [currentlyPlaying, setCurrentlyPlaying] = useState<string | null>(null);
@@ -3052,33 +3038,6 @@ export default function App() {
     return () => unsub();
   }, [user]);
 
-  // Fetch Tasks
-  useEffect(() => {
-    if (!user) {
-      setTasks([]);
-      return;
-    }
-
-    const q = query(
-      collection(db, 'tasks'),
-      where('userId', '==', user.uid),
-      orderBy('createdAt', 'desc'),
-      limit(200)
-    );
-
-    const unsub = onSnapshot(q, (snapshot) => {
-      if (!snapshot) return;
-      if (snapshot.empty) {
-        setTasks([]);
-        return;
-      }
-      const t = (snapshot.docs || []).map(doc => ({ ...doc.data(), id: doc.id } as Task));
-      setTasks(t);
-    }, (err) => handleFirestoreError(err, OperationType.LIST, 'tasks'));
-
-    return () => unsub();
-  }, [user]);
-
   // Fetch TimeBlocks
   useEffect(() => {
     if (!user) {
@@ -3149,49 +3108,6 @@ export default function App() {
     return () => {
       unsub();
       motivUnsub();
-    };
-  }, [user]);
-
-  // Fetch Routine Matrix (Habits & Logs)
-  useEffect(() => {
-    if (!user) {
-      setHabits([]);
-      setHabitLogs([]);
-      return;
-    }
-
-    const habitsQ = query(
-      collection(db, 'habits'),
-      where('userId', '==', user.uid),
-      limit(200)
-    );
-    const unsubHabits = onSnapshot(habitsQ, (snapshot) => {
-      if (!snapshot) return;
-      if (snapshot.empty) {
-        setHabits([]);
-        return;
-      }
-      setHabits((snapshot.docs || []).map(doc => ({ ...doc.data(), id: doc.id } as Habit)));
-    }, (err) => handleFirestoreError(err, OperationType.LIST, 'habits'));
-
-    const logsQ = query(
-      collection(db, 'habit_logs'),
-      where('userId', '==', user.uid),
-      orderBy('timestamp', 'desc'),
-      limit(365) 
-    );
-    const unsubLogs = onSnapshot(logsQ, (snapshot) => {
-      if (!snapshot) return;
-      if (snapshot.empty) {
-        setHabitLogs([]);
-        return;
-      }
-      setHabitLogs((snapshot.docs || []).map(doc => ({ ...doc.data(), id: doc.id } as HabitLog)));
-    }, (err) => handleFirestoreError(err, OperationType.LIST, 'habit_logs'));
-
-    return () => {
-      unsubHabits();
-      unsubLogs();
     };
   }, [user]);
 
