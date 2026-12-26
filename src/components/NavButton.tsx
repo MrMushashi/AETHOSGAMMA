@@ -1,50 +1,63 @@
 import React from 'react';
-import { Zap } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { cn } from '../lib/utils';
 
-const NavButton = React.memo(function NavButton({ active, onClick, icon, label, locked, unlockLevel, badge }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; locked?: boolean; unlockLevel?: number; badge?: string }) {
+interface NavButtonProps {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+  locked?: boolean;
+  unlockLevel?: number;
+  badge?: string;
+}
+
+const NavButton = React.memo(function NavButton({
+  active,
+  onClick,
+  icon,
+  label,
+  locked,
+  unlockLevel,
+  badge,
+}: NavButtonProps) {
+  const displayLabel = locked ? `Unlock at level ${unlockLevel}` : label;
+
   return (
-    <button 
+    <button
+      type="button"
       onClick={locked ? undefined : onClick}
+      disabled={locked}
+      aria-current={active ? 'page' : undefined}
+      aria-label={displayLabel}
+      title={displayLabel}
       className={cn(
-        "relative p-3 lg:p-4 transition-all group shrink-0 flex items-center md:justify-center lg:justify-start gap-4 w-full rounded-xl min-h-[44px]",
-        active ? "text-accent bg-accent/10 lg:bg-transparent lg:border-l-4 lg:border-accent" : (locked ? "text-text-s/30 cursor-not-allowed" : "text-text-m hover:text-text-p hover:bg-white/5")
+        'group relative flex min-h-[44px] w-full shrink-0 items-center justify-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-200 lg:justify-start',
+        active
+          ? 'bg-accent/[0.10] text-accent'
+          : locked
+            ? 'cursor-not-allowed text-text-m/50'
+            : 'text-text-m hover:bg-white/[0.045] hover:text-text-p',
       )}
     >
-      <div className={cn("relative z-10 shrink-0", active && "accent-glow text-accent", locked && "opacity-40 grayscale")}>
+      <span className={cn('relative z-10 flex shrink-0 items-center justify-center', locked && 'opacity-50')}>
         {icon}
         {badge && (
-          <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-accent text-white text-[10px] font-mono font-black rounded-sm border border-white/20 animate-pulse">
+          <span className="absolute -right-2 -top-2 rounded-full bg-accent px-1.5 py-0.5 text-[9px] font-semibold leading-none text-white">
             {badge}
           </span>
         )}
         {locked && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Zap size={10} className="text-text-s opacity-20" />
-          </div>
+          <Lock size={9} className="absolute -bottom-1 -right-1 rounded-full bg-background text-text-s" />
         )}
-      </div>
-      
-      <span className={cn(
-        "text-[10px] lg:text-xs uppercase font-black tracking-widest whitespace-nowrap hidden lg:block overflow-hidden transition-all duration-300 truncate",
-        locked ? "text-text-s/50" : (active ? "text-accent text-glow-accent" : "text-text-m")
-      )}>
-        {locked ? `LOCKED (LVL ${unlockLevel})` : label}
       </span>
 
-      {/* Legacy Tooltip behavior when collapsed on tablet but hidden on desktop */}
-      <span className={cn(
-        "absolute left-full ml-4 px-2 py-1 text-[10px] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity hidden md:group-hover:block lg:group-hover:hidden whitespace-nowrap pointer-events-none z-50 bg-black/90 border border-white/10 text-white"
-      )}>
-        {locked ? `LOCKED (LVL ${unlockLevel})` : label}
+      <span className="hidden min-w-0 flex-1 truncate text-left lg:block">
+        {displayLabel}
       </span>
 
       {active && (
-        <div 
-          className={cn(
-            "absolute inset-0 bg-accent/10 transition-all rounded-xl lg:rounded-none lg:bg-transparent lg:border-r-2 lg:border-accent -right-4 lg:right-[-2px] hidden lg:block"
-          )}
-        />
+        <span className="absolute bottom-2 left-0 top-2 hidden w-0.5 rounded-r-full bg-accent lg:block" />
       )}
     </button>
   );
